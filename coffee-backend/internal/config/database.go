@@ -1,6 +1,7 @@
 package config
 
 import (
+	"coffee-backend/internal/model"
 	"fmt"
 	"log"
 	"os"
@@ -32,5 +33,8 @@ func InitDB() {
 		log.Fatal("failed to connect to database: ", err)
 	}
 
+	if err = db.AutoMigrate(&model.User{}); err != nil {
+		log.Fatal("Auto migrate failed: ", err)
+	}
 	DB = db
 }
