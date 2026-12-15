@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import type { FormEvent, ChangeEvent } from 'react'
 import { BrowserRouter, Routes, Route, NavLink, Navigate, Outlet, Link } from 'react-router-dom'
 import { useStore, totals, rp, CATS } from './store'
-import type { Order, Role, PayMethod, AdjustType, Product, Category } from './types'
+import type { AdjustType, Category, Order, PayMethod, Product, Role } from './types'
 
 const fmt = (d: string) => new Date(d).toLocaleString('id-ID')
 
@@ -299,7 +299,7 @@ function Dashboard() {
   const today = new Date().toDateString()
   const td = orders.filter((o) => new Date(o.date).toDateString() === today)
   const rev = td.reduce((a, o) => a + o.total, 0)
-  const top: Record<string, number> = {}; orders.forEach((o) => o.items.forEach((i) => (top[i.name] = (top[i.name] || 0) + i.qty)))
+  const top: Record<string, number> = {}; orders.forEach((o) => o.items.forEach((i: { name: string | number; qty: number }) => (top[i.name] = (top[i.name] || 0) + i.qty)))
   const days = [...Array(7)].map((_, k) => {
     const d = new Date(); d.setDate(d.getDate() - (6 - k))
     return { l: d.toLocaleDateString('en', { weekday: 'short' }), v: orders.filter((o) => new Date(o.date).toDateString() === d.toDateString()).reduce((a, o) => a + o.total, 0) }
